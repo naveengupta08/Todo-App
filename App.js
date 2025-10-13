@@ -1,32 +1,23 @@
 let btn = document.querySelector("button");
 let ul = document.querySelector("ul");
-let input = document.querySelector("input");
-
-function attachDeleteHandler(button) {
-    button.addEventListener("click", function () {
-        let parent = this.parentElement;
-        if (parent) parent.remove();
-    });
-}
-
-let delbtns = document.querySelectorAll(".delete");
-for (let delbtn of delbtns) {
-    attachDeleteHandler(delbtn);
-}
+let inp = document.querySelector("input");
 
 btn.addEventListener("click", function () {
-    let text = input.value.trim();
-    if (!text) return;
+  let item = document.createElement("li");
+  item.innerText = inp.value;
 
-    let item = document.createElement("li");
-    item.innerText = text;
+  let delBtn = document.createElement("button");
+  delBtn.innerText = "Delete";
+  delBtn.classList.add("delete");
 
-    let delbtn = document.createElement("button");
-    delbtn.innerText = "delete";
-    delbtn.classList.add("delete");
-    attachDeleteHandler(delbtn);
+  item.appendChild(delBtn);
+  ul.appendChild(item);
+    inp.value = "";
+});
 
-    item.appendChild(delbtn);
-    ul.appendChild(item);
-    input.value = "";
+ul.addEventListener("click", function (event) {
+    if(event.target.nodeName === "BUTTON"){
+        let listItem = event.target.parentElement;
+        listItem.remove();
+    }
 });
