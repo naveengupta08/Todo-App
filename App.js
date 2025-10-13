@@ -9,7 +9,6 @@ function attachDeleteHandler(button) {
     });
 }
 
-// Attach delete handlers to existing buttons
 let delbtns = document.querySelectorAll(".delete");
 for (let delbtn of delbtns) {
     attachDeleteHandler(delbtn);
